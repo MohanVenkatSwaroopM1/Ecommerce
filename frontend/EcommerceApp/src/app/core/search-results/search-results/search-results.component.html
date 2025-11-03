@@ -1,0 +1,46 @@
+<app-navbar></app-navbar>
+
+<div class="product-container">
+    <h2>Search Results</h2>
+    
+    <div *ngIf="searchResults && searchResults.length > 0; else noResults" class="product-grid">
+        <div *ngFor="let product of searchResults" class="product-card">
+            <img [src]="baseUrl + product.imageUrl" alt="{{ product.productName }} image" class="product-image">
+            <div class="product-info">
+                <div class="product-management-actions" *ngIf="isAdmin()">
+                   <button (click)="updateProduct(product.productId)" class="update-button">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button (click)="deleteProduct(product.productId)" class="delete-button">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </div>
+                
+                <h3 class="product-name">{{ product.productName }}</h3>
+                <p class="product-description">{{ product.productDescription }}</p>
+                <div class="product-details">
+                    <p class="product-price">Price: {{ product.price | currency:'INR':'symbol':'1.2-2' }}</p>
+                    <p class="product-category">Category: {{ product.category }}</p>
+                </div>
+                <div class="product-management-actions" *ngIf="!isAdmin()">
+                <div class="quantity-selector">
+                    <button (click)="decreaseQuantity(product)" class="quantity-button">-</button>
+                    <span class="quantity-display">{{getSelectedQuantity(product)}}</span>
+                    <button (click)="increaseQuantity(product)" class="quantity-button">+</button>
+                </div>
+                
+                <div class="product-actions">
+                    <button (click)="buyNow(product)" class="buy-now-button">Buy Now</button>
+                    <button (click)="addToCart(product)" class="add-to-cart-button">Add to Cart</button>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ng-template #noResults>
+        <div class="no-results-message">
+            <p>No products found for your search query. Please try a different term.</p>
+        </div>
+    </ng-template>
+</div>

@@ -1,0 +1,47 @@
+<nav class="navbar">
+    <div class="navbar-container">
+        <a routerLink="/" class="brand-logo">Ecommerce</a>
+
+        <ng-container *ngIf="userRole() === 'ADMIN'">
+            <ul class="nav-links">
+                <li><a routerLink="/admin-dashboard" routerLinkActive="active">Home</a></li>
+                <li><a routerLink="/add-products" routerLinkActive="active">Add Products</a></li>
+                <li><a routerLink="/view-orders" routerLinkActive="active">View Orders</a></li>
+            </ul>
+        </ng-container>
+
+        <ng-container *ngIf="userRole() === 'CUSTOMER'">
+            <ul class="nav-links">
+                <li><a routerLink="/user-dashboard" routerLinkActive="active">Home</a></li>
+                <li><a routerLink="/view-orders-customer" routerLinkActive="active">My Orders</a></li>
+                <li><a routerLink="/view-cart" [queryParams]="{userId: getUserId()}" routerLinkActive="active">Cart</a></li>
+            </ul>
+        </ng-container>
+        
+        <ng-container *ngIf="!userRole()">
+            <ul class="nav-links">
+                <li><a routerLink="/" routerLinkActive="active">Home</a></li>
+                <li><a routerLink="/shop" routerLinkActive="active">Shop</a></li>
+            </ul>
+        </ng-container>
+        
+        <div class="search-bar-container">
+            <i class="fas fa-search search-icon"></i>
+            <input 
+                type="text" 
+                placeholder="Search for products..." 
+                class="search-input" 
+                #searchBox 
+                (keyup.enter)="onSearch(searchBox.value)">
+        </div>
+
+        <div class="nav-icons">
+            <a class="nav-icon-link" *ngIf="!userRole()" routerLink="/login">
+                <i class="fas fa-sign-in-alt nav-icon"></i>
+            </a>
+            <a class="nav-icon-link" *ngIf="userRole()" routerLink="/" (click)="signOut()">
+                <i class="fas fa-sign-out-alt nav-icon"></i>
+            </a>
+        </div>
+    </div>
+</nav>

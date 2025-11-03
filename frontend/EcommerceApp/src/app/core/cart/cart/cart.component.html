@@ -1,0 +1,57 @@
+<app-navbar></app-navbar>
+
+<div class="cart-container">
+    <h2>Your Shopping Cart</h2>
+
+    <div *ngIf="cartItems.length > 0; else emptyCart" class="cart-items-wrapper">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of cartItems">
+                    <td>
+                        <img [src]="item.product.imageUrl" [alt]="item.product.productName" class="cart-item-image">
+                    </td>
+                    <td>{{ item.product.productName }}</td>
+                    <td>{{ item.product.price | currency:'INR':'symbol' }}</td>
+                    <td>
+                        <div class="quantity-selector">
+                            <button (click)="decreaseQuantity(item)">-</button>
+                            <span>{{ item.quantity }}</span>
+                            <button (click)="increaseQuantity(item)">+</button>
+                        </div>
+                    </td>
+                    <td>{{ item.product.price * item.quantity | currency:'INR':'symbol' }}</td>
+                    <td>
+                        <button (click)="removeFromCart(item.cartId)" class="remove-button">Remove</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="cart-summary">
+            <div class="summary-line">
+                <span>Subtotal:</span>
+                <span>{{ totalCartPrice | currency:'INR':'symbol' }}</span>
+            </div>
+            <button (click)="buyNow()" class="checkout-button">
+                Buy Now
+            </button>
+        </div>
+    </div>
+
+    <ng-template #emptyCart>
+        <div class="empty-cart-message">
+            <p>Your cart is empty. Start shopping now!</p>
+            <a routerLink="/user-dashboard">Go to Products</a>
+        </div>
+    </ng-template>
+</div>

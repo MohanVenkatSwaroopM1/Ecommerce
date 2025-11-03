@@ -1,0 +1,27 @@
+<app-navbar></app-navbar>
+
+<div class="product-container">
+    <div class="product-grid">
+        <div *ngFor="let product of productList" class="product-card">
+            <img [src]="baseUrl + product.imageUrl" alt="{{product.productName}} image" class="product-image">
+            <div class="product-info">
+                <div class="product-management-actions">
+                    <button (click)="updateProduct(product.productId)" class="update-button">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <button (click)="deleteProduct(product.productId)" class="delete-button">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </div>
+                
+                <h2 class="product-name">{{product.productName}}</h2>
+                <p class="product-description">{{product.productDescription}}</p>
+                <div class="product-details">
+                    <p class="product-price">Price: ₹{{product.price}}</p>
+                    <p class="product-category">Category: {{product.category}}</p>
+                </div>
+                <p class="product-quantity">In Stock: {{product.quantity}}</p>
+            </div>
+        </div>
+    </div>
+</div>

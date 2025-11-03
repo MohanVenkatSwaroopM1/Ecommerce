@@ -1,0 +1,43 @@
+<app-navbar></app-navbar>
+<div class="orders-container">
+    <h2>All Orders</h2>
+
+    <div *ngIf="orders && orders.length > 0; else noOrders">
+        <div class="order-list-wrapper">
+            <table class="order-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>User ID</th>
+                        <th>Product Name</th>
+                        <th>Image</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Order Date</th>
+                        <th>Total Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let order of orders">
+                        <td>{{ order.id }}</td>
+                        <td>{{ order.userId }}</td>
+                        <td>{{ order.product.productName }}</td>
+                        <td><img [src]="baseUrl + order.product.imageUrl" alt="{{ order.product.productName }}" /></td>
+                        <td>{{ order.product.category }}</td>
+                        <td>{{ order.product.price | currency:'INR':'symbol':'1.2-2' }}</td>
+                        <td>{{ order.quantity }}</td>
+                        <td>{{ order.orderDate | date:'medium' }}</td>
+                        <td>{{ order.quantity * order.product.price | currency:'INR':'symbol':'1.2-2' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <ng-template #noOrders>
+        <div class="no-orders-message">
+            <p>No orders found.</p>
+        </div>
+    </ng-template>
+</div>

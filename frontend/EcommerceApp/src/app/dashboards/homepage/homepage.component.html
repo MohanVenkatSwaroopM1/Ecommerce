@@ -1,0 +1,28 @@
+<app-navbar></app-navbar>
+
+<div class="product-container">
+    
+    <div class="product-grid">
+        <div *ngFor="let product of productList" class="product-card">
+            <img [src]="baseUrl + product.imageUrl" alt="{{product.productName}} image" class="product-image">
+            <div class="product-info">
+                <h2 class="product-name">{{product.productName}}</h2>
+                <p class="product-description">{{product.productDescription}}</p>
+                <div class="product-details">
+                    <p class="product-price">Price: ₹{{product.price}}</p>
+                    <p class="product-category">Category: {{product.category}}</p>
+                </div>
+                <div class="quantity-selector">
+                    <button (click)="decreaseQuantity(product)" class="quantity-button">-</button>
+                    <span class="quantity-display">{{getSelectedQuantity(product)}}</span>
+                    <button (click)="increaseQuantity(product)" class="quantity-button">+</button>
+                </div>
+                <p class="product-quantity">In Stock: {{product.quantity}}</p>
+                <div class="product-actions">
+                    <button (click)="buyNow(product)" class="buy-now-button">Buy Now</button>
+                    <button (click)="addToCart(product)" class="add-to-cart-button">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,234 @@
+/* General Page Styling */
+body {
+    background-color: #f5f5f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.product-container {
+    padding: 3rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #1a202c;
+    margin-bottom: 2.5rem;
+}
+
+/* Product Grid Layout */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    justify-content: center;
+}
+
+/* Product Card Styling */
+.product-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: contain; /* Changed from 'cover' to 'contain' */
+    background-color: #f0f4f7; /* Add a light background to make the image stand out */
+    padding: 1rem; /* Add some padding to create a border effect */
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+}
+
+.product-info {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 0 0 0.5rem;
+}
+
+.product-description {
+    font-size: 0.9rem;
+    color: #4a5568;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    flex-grow: 1;
+}
+
+.product-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.product-price {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #2e8b57;
+}
+
+.product-category {
+    font-size: 0.8rem;
+    color: #6a6a6a;
+    background-color: #f0f4f7;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+}
+
+.product-quantity {
+    font-size: 0.9rem;
+    color: #4a5568;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Admin/User Management Actions */
+.product-management-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: auto;
+}
+
+/* Quantity Selector */
+.quantity-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1.5rem 0;
+}
+
+.quantity-button {
+    background-color: #e2e8f0;
+    color: #2d3748;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.quantity-button:hover {
+    background-color: #cbd5e0;
+    transform: scale(1.1);
+}
+
+.quantity-display {
+    padding: 0 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2d3748;
+    min-width: 25px;
+    text-align: center;
+}
+
+/* Action Buttons */
+.product-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: auto;
+}
+
+.buy-now-button,
+.add-to-cart-button {
+    flex: 1;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    text-transform: uppercase;
+}
+
+.buy-now-button {
+    background-color: #2e8b57;
+    color: #ffffff;
+}
+
+.buy-now-button:hover {
+    background-color: #267147;
+    transform: translateY(-2px);
+}
+
+.add-to-cart-button {
+    background-color: #1a202c;
+    color: #ffffff;
+}
+
+.add-to-cart-button:hover {
+    background-color: #0d1219;
+    transform: translateY(-2px);
+}
+
+
+.update-button,
+.delete-button {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    color: white;
+}
+
+.update-button {
+    background-color: #007bff;
+}
+
+.update-button:hover {
+    background-color: #0056b3;
+    transform: scale(1.1);
+}
+
+.delete-button {
+    background-color: #dc3545;
+}
+
+.delete-button:hover {
+    background-color: #c82333;
+    transform: scale(1.1);
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
